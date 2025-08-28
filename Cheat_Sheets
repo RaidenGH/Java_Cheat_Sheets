@@ -1,0 +1,192 @@
+// ✅ Java Cheat Sheet
+public class JavaCheatSheet {
+    public static void main(String[] args) {
+        // ----------------------------------------
+        // 🟨 Basics
+        // ----------------------------------------
+        System.out.println("Hello, World!");
+
+        // Comments
+        // Single-line comment
+        /* Multi-line
+           comment */
+
+        // ----------------------------------------
+        // 📦 Data Types
+        // ----------------------------------------
+        int age = 25;
+        double pi = 3.14;
+        boolean isOn = true;
+        char grade = 'A';
+        String name = "Ana";
+
+        // ----------------------------------------
+        // 📘 Variables
+        // ----------------------------------------
+        final int YEAR = 2025; // constant
+
+        // ----------------------------------------
+        // 🔁 Operators
+        // ----------------------------------------
+        int a = 10, b = 5;
+        int sum = a + b;      // +, -, *, /, %
+        boolean isEqual = (a == b); // ==, !=, >, <, >=, <=
+        boolean isTrue = (a > 5 && b < 10); // &&, ||, !
+        a += 1; // =, +=, -=, *=, /=, %=
+
+        // ----------------------------------------
+        // 🔄 Control Flow
+        // ----------------------------------------
+
+        // If-Else
+        if (a > b) {
+            System.out.println("a is greater");
+        } else {
+            System.out.println("b is greater or equal");
+        }
+
+        // Switch
+        int day = 1;
+        switch (day) {
+            case 1:
+                System.out.println("Monday");
+                break;
+            default:
+                System.out.println("Unknown day");
+        }
+
+        // Loops
+        for (int i = 0; i < 5; i++) {
+            System.out.println("For loop i = " + i);
+        }
+
+        int x = 0;
+        while (x < 3) {
+            System.out.println("While loop x = " + x);
+            x++;
+        }
+
+        int y = 0;
+        do {
+            System.out.println("Do-while loop y = " + y);
+            y++;
+        } while (y < 2);
+
+        // ----------------------------------------
+        // 📦 Arrays
+        // ----------------------------------------
+        int[] nums = {1, 2, 3};
+        String[] fruits = new String[3];
+
+        // ----------------------------------------
+        // 🔧 Methods
+        // ----------------------------------------
+        System.out.println("Sum: " + add(3, 4)); // Call method below
+
+        // ----------------------------------------
+        // 🧱 OOP (Object-Oriented Programming)
+        // ----------------------------------------
+        Dog d = new Dog("Rex");
+        d.bark();
+
+        Cat c = new Cat();
+        c.sound();
+
+        Cow cow = new Cow();
+        cow.makeSound();
+
+        // ----------------------------------------
+        // 🛠 Exception Handling
+        // ----------------------------------------
+        try {
+            int z = 5 / 0;
+        } catch (ArithmeticException e) {
+            System.out.println("Error: " + e);
+        } finally {
+            System.out.println("This always runs");
+        }
+
+        // ----------------------------------------
+        // 📚 Common Classes
+        // ----------------------------------------
+
+        // String
+        String s = "hello";
+        s.length();
+        s.toUpperCase();
+        s.contains("he");
+        s.equals("hello");
+
+        // ArrayList
+        java.util.ArrayList<String> list = new java.util.ArrayList<>();
+        list.add("Apple");
+        list.get(0);
+        list.remove(0);
+
+        // HashMap
+        java.util.HashMap<String, Integer> map = new java.util.HashMap<>();
+        map.put("a", 1);
+        map.get("a");
+        map.containsKey("a");
+
+        // Loop through list
+        for (String item : list) {
+            System.out.println(item);
+        }
+
+        // ----------------------------------------
+        // 🧵 Threads
+        // ----------------------------------------
+        MyThread t = new MyThread();
+        t.start();
+    }
+
+    // 🔧 Methods
+    public static int add(int a, int b) {
+        return a + b;
+    }
+}
+
+// 🧱 OOP: Class & Object
+class Dog {
+    String name;
+
+    Dog(String n) {
+        name = n;
+    }
+
+    void bark() {
+        System.out.println(name + " says Woof!");
+    }
+}
+
+// 🧱 OOP: Inheritance
+class Animal {
+    void sound() {
+        System.out.println("Animal sound");
+    }
+}
+
+class Cat extends Animal {
+    void sound() {
+        System.out.println("Meow");
+    }
+}
+
+// 🧱 OOP: Interface
+interface AnimalInterface {
+    void makeSound();
+}
+
+class Cow implements AnimalInterface {
+    public void makeSound() {
+        System.out.println("Moo");
+    }
+}
+
+// 🧵 Threads
+class MyThread extends Thread {
+    public void run() {
+        System.out.println("Running in a thread");
+    }
+}
